@@ -4,13 +4,14 @@ ARG USR="https://github.com/J-Siu"
 ARG VER=v1.1.0
 
 FROM golang:${GO_VERSION}-alpine AS build_base
+ARG USR
 ARG VER
 
 RUN apk add --no-cache git
 
 WORKDIR /src
-RUN git clone --depth 1 --branch "${VER}" ${USR}/go-my-mcp.git .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/go-my-mcp .
+RUN git clone --depth 1 --branch ${VER} ${USR}/go-my-mcp.git . \
+&& CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/go-my-mcp .
 
 FROM alpine:edge
 ARG PKG
