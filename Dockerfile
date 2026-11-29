@@ -10,7 +10,7 @@ ARG VER
 RUN apk add --no-cache git
 
 WORKDIR /src
-RUN git clone --depth 1 --branch ${VER} ${USR}/go-my-mcp.git . \
+RUN git clone --depth 1 --branch "${VER}" ${USR}/go-my-mcp.git . \
 && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/go-my-mcp .
 
 FROM alpine:edge
