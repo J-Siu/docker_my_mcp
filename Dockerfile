@@ -1,4 +1,4 @@
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG PKG="my_mcp"
 ARG USR="https://github.com/J-Siu"
 ARG VER=v1.1.3
