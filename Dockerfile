@@ -1,7 +1,7 @@
 ARG GO_VERSION=1.27.5
 ARG PKG="my_mcp"
 ARG USR="https://github.com/J-Siu"
-ARG VER=v1.1.3
+ARG VER=v1.1.4
 
 FROM golang:${GO_VERSION}-alpine AS build_base
 ARG USR
@@ -36,3 +36,5 @@ COPY --from=build_base --chown=app:app /out/go-my-mcp /usr/local/bin/go-my-mcp
 USER app:app
 EXPOSE 9000
 ENTRYPOINT ["go-my-mcp"]
+
+# cspell:words addgroup adduser
